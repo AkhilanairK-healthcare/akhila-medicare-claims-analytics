@@ -1,4 +1,5 @@
-data/
-*.csv
-*.zip
-*.db
+medicare.db
+*.duckdb
+.env
+.streamlit/secrets.toml
+__pycache__/

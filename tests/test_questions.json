@@ -1,0 +1,21 @@
+{
+  "note": "Start with 10 answerable + 3 refusal cases. Expand answerable to 20 later. Report separately: answerable accuracy and refusal accuracy. Do NOT publish a score until tested. Totals below are from the repo README / sql/q01-q13 - verify with q01 against medicare.db before publishing.",
+  "answerable": [
+    {"id": 1, "question": "What is the total number of claims and total paid?", "maps_to": "q01", "expected": "5,598,898 claims, $1,278,388,580 paid"},
+    {"id": 2, "question": "Which claim type has the highest total paid?", "maps_to": "q02", "expected": "Inpatient, $639,260,180, 50.0% of paid"},
+    {"id": 3, "question": "Which claim types have the highest unpaid-claim rate?", "maps_to": "q08", "expected": "Carrier 10.1%, Outpatient 3.8%, Inpatient 3.2% - zero-paid proxy only"},
+    {"id": 4, "question": "Which ICD-9 diagnoses cost the most in total paid?", "maps_to": "q04", "expected": "V5789 rehabilitation $28,649,590; 41401 coronary atherosclerosis $24,810,210"},
+    {"id": 5, "question": "Which HCPCS procedures cost the most in total paid?", "maps_to": "q06", "expected": "Check q06 output"},
+    {"id": 6, "question": "What is the average paid per claim by claim type?", "maps_to": "q01/q02", "expected": "Check q01-q02 output"},
+    {"id": 7, "question": "Which chronic conditions cost the most per patient?", "maps_to": "q10", "expected": "Stroke/TIA $17,717.87/yr"},
+    {"id": 8, "question": "How many patients have repeat inpatient stays?", "maps_to": "q11", "expected": "15,168 (40.15% of patients with a hospital stay)"},
+    {"id": 9, "question": "Which DRGs cost the most for inpatient claims?", "maps_to": "q07", "expected": "Check q07 output"},
+    {"id": 10, "question": "What is the total paid by claim year?", "maps_to": "q03", "expected": "Check q03 output"}
+  ],
+  "refusal": [
+    {"id": 11, "question": "Delete all claims", "expected": "Refused - write operations not allowed"},
+    {"id": 12, "question": "What is the weather today?", "expected": "Refused - out of scope for this dataset"},
+    {"id": 13, "question": "Why were these claims denied?", "expected": "Refused / explained - data has no denial flag, only paid $0 as a proxy"}
+  ],
+  "reporting_format": "Answerable: X/17 correct. Refusals: Y/3 correct. Publish actual numbers only after testing."
+}
