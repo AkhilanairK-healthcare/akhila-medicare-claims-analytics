@@ -8,7 +8,7 @@ CHECKS = [
     ("total_claims", "SELECT COUNT(*) AS n FROM all_claims"),
     ("missing_paid_amt", "SELECT COUNT(*) AS n FROM all_claims WHERE paid_amt IS NULL"),
     ("zero_paid_claims", "SELECT COUNT(*) AS n FROM all_claims WHERE paid_amt = 0"),
-    ("duplicate_claim_ids", "SELECT COUNT(*) AS n FROM (SELECT CLM_ID FROM all_claims GROUP BY CLM_ID HAVING COUNT(*) > 1)"),
+    ("duplicate_claim_ids", "SELECT COUNT(*) AS n FROM (SELECT claim_id FROM all_claims GROUP BY claim_id HAVING COUNT(*) > 1)"),
     ("missing_claim_type", "SELECT COUNT(*) AS n FROM all_claims WHERE claim_type IS NULL OR claim_type = ''"),
 ]
 
