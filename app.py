@@ -19,7 +19,7 @@ from src.ai_sql import generate_sql, explain_results
 from src.data_quality import run_checks
 from src.utils import check_db_size
 
-DB_PATH = "medicare.db"
+DB_PATH = "medicare.db" if os.path.exists("medicare.db") else "medicare_sample.db"
 
 def get_client():
     from openai import OpenAI
@@ -36,6 +36,8 @@ st.set_page_config(page_title="Medicare Claims AI Assistant", layout="wide")
 st.title("Medicare Claims AI Assistant")
 st.write("Ask a question about CMS DE-SynPUF claims. AI writes the SQL, it is validated, then run read-only.")
 st.write("Unpaid claim = paid amount of $0. There is no denial flag in this data.")
+if DB_PATH == "medicare_sample.db":
+    st.info("Live demo uses a 10,000-row random sample (1,000 Inpatient, 2,000 Outpatient, 7,000 Carrier). Full-data results are in sql/q01-q13.")
 
 EXAMPLES = [
     "What is the total number of claims and total paid?",
